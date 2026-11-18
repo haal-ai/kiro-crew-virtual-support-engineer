@@ -1,0 +1,238 @@
+{
+  "title": "Virtual Support Engineer",
+  "subtitle": "A Kiro Crew app that answers support questions in Teams",
+  "company": "Engineering",
+  "author": "Maintainer maintainer",
+  "date": "2026-10-04",
+  "narrator": {
+    "persona": "an experienced presenter explaining the topic to a broad audience",
+    "tone": "clear, calm, humble, story-led, plain words, no hype",
+    "pacing": "slow and calm, short sentences, simple words, a clear pause between ideas",
+    "language": "en",
+    "voice": "en-AU-WilliamMultilingualNeural",
+    "avoid": ["as you can see", "this slide shows", "on this slide", "here we see", "let's dive in", "exciting", "game-changer", "revolutionary", "critical", "obviously"]
+  },
+  "slides": [
+    {
+      "layout": "title",
+      "title": "Virtual Support Engineer",
+      "subtitle": "Answers Kiro Crew questions in a Teams channel, with a person in control",
+      "badge": "PoC · Kiro Crew 0.9.0",
+      "narration": "People ask the same questions about Kiro Crew again and again. The answers exist, in the documents and in the code. Someone still has to find them and write a reply. The Virtual Support Engineer does that first part of the work."
+    },
+    {
+      "layout": "key_points",
+      "title": "What it does",
+      "points": [
+        {"title": "Reads a Teams channel", "icon_file": "meeting", "text": "Takes each new question, with its screenshots, every minute."},
+        {"title": "Answers from our knowledge", "icon_file": "data-code-doc", "text": "FAQ, approved answers, docs and code of one pinned version."},
+        {"title": "Shows its sources", "icon_file": "document", "text": "Cites every source, and adds web links to the public docs."},
+        {"title": "Gets a second opinion", "icon_file": "logic", "text": "A local model checks each claim against the sources."}
+      ],
+      "narration": "It reads the channel and picks up new questions. It answers from what we know about one version of the product. It cites its sources and links to the public pages. A second model checks the draft before anyone reads it."
+    },
+    {
+      "layout": "section",
+      "title": "What the engineer knows",
+      "subtitle": "knowledge base by type · one pinned version"
+    },
+    {
+      "layout": "stats",
+      "title": "11,880 documents, all from Kiro Crew 0.9.0",
+      "items": [
+        {"value": "9795", "label": "Docs", "sublabel": "user and design docs, in sections"},
+        {"value": "1985", "label": "Code map", "sublabel": "files and functions of the pinned code"},
+        {"value": "96", "label": "FAQ entries", "sublabel": "written from the user docs, reviewed"},
+        {"value": "4", "label": "Approved answers", "sublabel": "grows with every approval"}
+      ],
+      "caption": "Counts from the Kiro Crew knowledge library, 2026-10-04. Code pinned at commit 296969bb0. Version 0.8.x is not supported.",
+      "narration": "The engineer knows one version, 0.9.0. Almost ten thousand sections of documentation. A map of the code, with nearly two thousand entries. Ninety six FAQ entries. And four answers that a person approved."
+    },
+    {
+      "layout": "table",
+      "title": "Each type of knowledge has its own job",
+      "headers": ["Type", "Count", "What it holds", "Used for"],
+      "rows": [
+        ["Approved answers", "4", "Answers a reviewer approved or corrected", "Reusing a checked answer for a similar question"],
+        ["FAQ", "96", "Short questions and answers, each naming its source doc", "Common questions, answered the same way every time"],
+        ["Docs", "9,795", "User docs and design docs of 0.9.0", "Detail the FAQ does not cover; public web links"],
+        ["Code map", "1,985", "Files, functions and line ranges of 0.9.0", "Exact behaviour, settings and error messages"]
+      ],
+      "notes": "Search order of trust: approved answers, FAQ, docs, code map. FAQ: 413 command and setting names checked against the cited docs.",
+      "narration": "Each type has a job. An approved answer is the most trusted, because a person checked it. The FAQ gives short, stable answers. The docs give detail. The code gives the exact behaviour when the docs say nothing."
+    },
+    {
+      "layout": "section",
+      "title": "How it works",
+      "subtitle": "the answer path · the three modes · the reviewer"
+    },
+    {
+      "layout": "flow",
+      "title": "The answer path, one question at a time",
+      "steps": [
+        {"label": "1 Read", "bullets": ["New messages every 60 s", "Screenshots kept, 3 max"]},
+        {"label": "2 Look", "bullets": ["Screenshot read first", "Screen, errors, terms"]},
+        {"label": "3 Search", "bullets": ["Question + screenshot", "4 types of knowledge"]},
+        {"label": "4 Draft", "bullets": ["Answer agent, JSON only", "Cites, links, rules"]},
+        {"label": "5 Check", "bullets": ["Qwen 3.8 on the Mac", "Claims vs sources"]},
+        {"label": "6 Mode", "bullets": ["Channel mode decides", "draft, wait, or post"]}
+      ],
+      "body": "At most 20 agent runs per hour. About 0.5 credits per question. If the draft cannot be read, it is kept for a retry, never saved empty.",
+      "narration": "A question goes through six steps. A screenshot is read first, because the error on the screen says what to search for. The search uses the question and the screenshot. The agent writes a draft with sources. The local model checks it. Then the channel mode decides what happens."
+    },
+    {
+      "layout": "table",
+      "title": "Three modes: how much the engineer may do alone",
+      "headers": ["Mode", "What happens to a draft", "Who posts in Teams", "Use it for"],
+      "rows": [
+        ["Shadow (draft only)", "Stays on the Review page. Never posted, even if approved.", "Nobody", "A new channel, or measuring quality"],
+        ["Review", "Waits on the Review page. Posted in the question's thread when a person approves it.", "The reviewer, by approving", "Normal use today (vse-test)"],
+        ["Auto", "Posted at once if confidence is above the threshold AND the local check passes. Otherwise it waits for review.", "The engineer", "Topics where answers are proven"]
+      ],
+      "notes": "In every mode, a draft that says it needs a human goes to review; below 30% confidence it is marked escalated. Golden test runs are always shadow.",
+      "narration": "Each channel has a mode. In shadow, the engineer only writes drafts. Nothing reaches Teams. In review, a draft waits, and a person approves it before it is posted. In auto, the engineer posts alone, but only when it is confident and the check agrees. When it is not sure, it waits for a person, in every mode."
+    },
+    {
+      "layout": "key_points",
+      "title": "The reviewer corrects and teaches; the engineer remembers",
+      "points": [
+        {"title": "See how sure it is", "icon_file": "metric", "text": "Large confidence badge, plus the local check: grounding, on topic, search match."},
+        {"title": "Tell it what to change", "icon_file": "ask-questions-to-instructor", "text": "Type or dictate what is missing. The engineer rewrites the answer with it."},
+        {"title": "Teach a rule", "icon_file": "human-idea", "text": "Subjects never to mention. First rule: no Slack, organization does not use it."},
+        {"title": "Approve", "icon_file": "success", "text": "The approved text becomes knowledge and is reused for similar questions."}
+      ],
+      "narration": "The reviewer sees how sure the engineer is. When an answer is incomplete, the reviewer says what to add, by voice or by text, and the engineer writes a new version. A rule can be taught once and kept. Every approved answer becomes knowledge for the next question."
+    },
+    {
+      "layout": "section",
+      "title": "The Teams connection",
+      "subtitle": "how it signs in · its limits · why it stays safe"
+    },
+    {
+      "layout": "two_column",
+      "title": "It reuses a person's own Teams sign-in, with clear limits",
+      "left": {
+        "title": "How it connects",
+        "bullets": [
+          "No Teams bot and no Azure app registration: no admin request was needed",
+          "The reviewer signs in once in a Chrome window, like Teams on the web",
+          "The app keeps the Microsoft token and calls Microsoft Graph to read the channel and post replies",
+          "The same sign-in uploads answer files to the channel's SharePoint folder"
+        ]
+      },
+      "right": {
+        "title": "Limits at this stage",
+        "bullets": [
+          "Replies appear under the signed-in person's name, with the AI sentence at the end",
+          "The token lasts about one hour; when silent renewal fails, the person signs in again",
+          "It runs on one person's Mac, with Kiro Crew open and the Mac awake",
+          "It uses the Teams web client sign-in, which Microsoft can change at any time"
+        ]
+      },
+      "narration": "The engineer does not use a Teams bot. It borrows the sign-in of the person who runs it, the same way Teams works in a browser. This needed no admin request. But there are limits. Replies carry that person's name. The sign-in must be renewed. And it only works while that Mac is on."
+    },
+    {
+      "layout": "key_points",
+      "title": "Reusing the token stays safe because it never leaves Microsoft and the Mac",
+      "points": [
+        {"title": "Stays on the Mac", "icon_file": "terminal", "text": "Stored in a file only the owner can read. Not in the knowledge base, not in Git."},
+        {"title": "Never shown", "icon_file": "details", "text": "Never logged, never sent to the page, never given to the answer agent."},
+        {"title": "Only to Microsoft", "icon_file": "cloud-connection", "text": "Sent only to Microsoft Graph, Teams and sharepoint.com addresses."},
+        {"title": "No new rights", "icon_file": "human", "text": "It can do only what the signed-in person can already do in Teams."},
+        {"title": "A person approves", "icon_file": "success", "text": "In shadow and review mode nothing is posted without a person."},
+        {"title": "Agents are fenced", "icon_file": "logic", "text": "The answer agents can read the pinned code, but not the app's data folder."}
+      ],
+      "notes": "Token file: owner-only permissions (0600). Screenshot downloads accept only Microsoft hosts. The agents cannot read ~/.kiro.",
+      "narration": "Borrowing a sign-in sounds risky, so it is fenced. The token stays in one private file on the Mac. It is never shown or logged. It only goes to Microsoft. It gives no new rights. And the agents that write answers cannot read it."
+    },
+    {
+      "layout": "section",
+      "title": "The experiment",
+      "subtitle": "vse-test channel · one evening · what broke and was fixed"
+    },
+    {
+      "layout": "table",
+      "title": "Its own confidence missed the nonsense question; the local check caught it",
+      "headers": ["Question", "Agent confidence", "Local check", "Result"],
+      "rows": [
+        ["How do I see why a scheduled job did not run?", "82%", "not run yet", "Posted after approval"],
+        ["My scheduled job runs at the wrong hour (time zone)", "90%", "Passed · 100% grounded", "Posted, answered from the FAQ"],
+        ["Two gateways on one Mac, each with its own memory and Teams channel", "82%", "Passed · 94% grounded", "Correct; one path fixed before approval"],
+        ["Export my monitor loop as a PowerPoint so subagents vote on lunch", "75%", "Check carefully · off topic · 62% grounded", "Should be flagged"]
+      ],
+      "notes": "Search match for the nonsense question: top score 0.016 versus about 0.049 for the real ones. Local check: about 35 seconds per answer.",
+      "narration": "We asked three real questions and one that made no sense. The real answers were good. For the nonsense question, the engineer still gave itself seventy five percent. The local check did not agree. It found the question was off topic."
+    },
+    {
+      "layout": "stats",
+      "title": "One evening on vse-test",
+      "items": [
+        {"value": "23", "label": "Questions read", "sublabel": "18 of them old ones from April"},
+        {"value": "11", "label": "Drafts written", "sublabel": "4 posted, 4 rejected"},
+        {"value": "0.54", "label": "Credits / question", "sublabel": "from Kiro Crew telemetry"},
+        {"value": "207", "label": "Automated tests", "sublabel": "all passing"}
+      ],
+      "caption": "From the app database and Kiro Crew usage telemetry, 2026-10-04. Nothing was posted to Teams without a person's approval.",
+      "narration": "In one evening the engineer read twenty three questions and wrote eleven drafts. Four were posted, four were rejected. One question cost about half a credit."
+    },
+    {
+      "layout": "explain_split",
+      "title": "What the test found, and what was fixed",
+      "points": [
+        {"icon_file": "bug-defect", "title": "Old history", "body": "The first poll read 18 old questions from April. A new channel now starts from the day it is added."},
+        {"icon_file": "cloud-connection", "title": "Wrong token", "body": "Teams refused the first reply. Replies now go through Microsoft Graph, the documented API."},
+        {"icon_file": "data-code-doc", "title": "Missing user docs", "body": "The first ingest took only design docs. 709 user docs were added."},
+        {"icon_file": "watch-video-to-learn", "title": "Silent renewal", "body": "After one hour the sign-in expired and renewal failed. The page now says so in red, with the reason."},
+        {"icon_file": "metric", "title": "Self-scored confidence", "body": "The agent grades itself too kindly. The local check now gives a second opinion."}
+      ],
+      "narration": "The test found five problems. Four are fixed. The fifth is the sign-in. After one hour it expired, and the silent renewal did not work. The page now says so clearly. A stable renewal is still open."
+    },
+    {
+      "layout": "section",
+      "title": "Local models",
+      "subtitle": "a second opinion on confidence · can a local model answer as well?"
+    },
+    {
+      "layout": "flow",
+      "title": "Qwen 3.8 on the Mac checks every draft",
+      "steps": [
+        {"label": "Split", "bullets": ["Cut the answer into short claims"]},
+        {"label": "Ground", "bullets": ["Each claim: supported, partly, or not"]},
+        {"label": "On topic", "bullets": ["Does the question fit what the sources describe?"]},
+        {"label": "Decide", "bullets": ["Passed, or check carefully", "Auto mode posts only on pass"]}
+      ],
+      "body": "About 35 seconds per answer, no cloud credits, about 17 GB of memory while loaded. Chosen because it ignored instructions hidden in untrusted text in our benchmark.",
+      "narration": "The check runs on the Mac. Qwen 3.8 cuts the answer into small claims and tests each one against the sources. It asks if the question fits the product at all. It costs no credits. We chose it because it does not follow instructions hidden in a question."
+    },
+    {
+      "layout": "two_column",
+      "title": "Next: can a local model write the answer too?",
+      "left": {
+        "title": "Ready to measure",
+        "bullets": [
+          "Golden set: 28 test questions, 3 must go to a human",
+          "Same questions with the cloud model and with local Qwen 3.8",
+          "Same measures: pass rate, time, grounding, escalation",
+          "First local answer: 46 seconds, correct steps, 4 citations"
+        ]
+      },
+      "right": {
+        "title": "Not known yet",
+        "bullets": [
+          "The full comparison has not run",
+          "The local model sees search results, not the code",
+          "About 30 minutes per model (estimate)",
+          "Then choose per channel: local where good enough, cloud where not"
+        ]
+      },
+      "narration": "Today the cloud model writes the answers. One local answer already worked, but one answer proves little. The same twenty eight questions will run on both models. The result will tell us where a local model is good enough, and where it is not."
+    },
+    {
+      "layout": "title",
+      "title": "Answers from our knowledge, approved by a person, better every week",
+      "subtitle": "Next: stable Teams sign-in renewal · cloud versus local comparison · a second channel in review mode",
+      "badge": "Virtual Support Engineer",
+      "narration": "Three things come next. Make the Teams sign-in renew on its own. Measure the local model against the cloud model. And open the engineer to a second channel, in review mode."
+    }
+  ]
+}

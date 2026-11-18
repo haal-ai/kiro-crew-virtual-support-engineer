@@ -1,0 +1,13 @@
+{
+  "product": "demo",
+  "version": "0.11.0",
+  "items": [
+    {
+      "id": "d01",
+      "question": "How do I restart Demo Product?",
+      "expected_points": ["demo restart", "--new"],
+      "expect_escalation": false,
+      "source": "demo-ops.md"
+    }
+  ]
+}

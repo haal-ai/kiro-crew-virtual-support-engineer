@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+data/
+.DS_Store
+
+# Local configuration, credentials, and generated runtime files.
+.env
+.env.*
+!.env.example
+config.local.json
+private-config.json
+.playwright-cli/
+.pytest_cache/
+node_modules
+.venv/
+presentation/out/

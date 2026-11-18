@@ -1,0 +1,76 @@
+{
+  "name": "virtual-support-engineer",
+  "displayName": "Virtual Support Engineer",
+  "version": "0.1.5",
+  "description": "A support engineer for a Microsoft Teams channel, backed by Kiro Crew knowledge: per-product FAQ, approved answers, and version-pinned docs and code. Answers each question in draft-only (shadow), review, or auto posting mode.",
+  "author": "Kiro Crew Maintainers",
+  "tags": [
+    "teams",
+    "support",
+    "knowledge",
+    "vse"
+  ],
+  "permissions": {
+    "api": [
+      "/api/apps/virtual-support-engineer",
+      "/api/apps/virtual-support-engineer/*",
+      "/api/file-read",
+      "/api/chat",
+      "/api/chat/*"
+    ],
+    "network": true,
+    "storage": true,
+    "spawn": true,
+    "cron": true
+  },
+  "agents": [
+    "agents/vse-answerer.json",
+    "agents/vse-vision.json",
+    "agents/vse-wording.json"
+  ],
+  "backend": {
+    "hooks": {
+      "routes": "backend.routes:register_routes",
+      "on_startup": "backend.hooks:on_startup",
+      "on_shutdown": "backend.hooks:on_shutdown"
+    }
+  },
+  "ui": {
+    "entry": "index.mjs",
+    "pages": [
+      {
+        "route": "/virtual-support-engineer",
+        "label": "Virtual Support Engineer",
+        "iconUrl": "icon.svg"
+      },
+      {
+        "route": "/virtual-support-engineer/review",
+        "label": "VSE Review Queue",
+        "iconUrl": "icon.svg"
+      },
+      {
+        "route": "/virtual-support-engineer/knowledge",
+        "label": "VSE Knowledge",
+        "iconUrl": "icon.svg"
+      },
+      {
+        "route": "/virtual-support-engineer/stats",
+        "label": "VSE Stats",
+        "iconUrl": "icon.svg"
+      }
+    ]
+  },
+  "crons": [
+    {
+      "name": "vse-poll",
+      "every": 60,
+      "script": "backend/poller.py:run_poll_cycle",
+      "message": "",
+      "persistent_session": false,
+      "silent": true
+    }
+  ],
+  "setup": {
+    "onInstall": "scripts/install.sh"
+  }
+}

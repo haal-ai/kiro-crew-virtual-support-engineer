@@ -1,0 +1,22 @@
+# Optional dependencies for backend/vendor/teams_auth.py (Teams browser-login auth).
+# Install only on machines that use Teams auth:
+#   pip install -r backend/vendor/requirements-teams-auth.txt
+#   python -m playwright install chromium   # bundled Chromium fallback (system Chrome is preferred via CDP)
+#
+# Floors match the haal-platform source this module was ported from; the major
+# version is capped so an unreviewed major release is never pulled in.
+
+# Browser automation: CDP attach to real Chrome (corporate SSO / Touch ID),
+# headed/headless Chromium capture, and the fast Azure AD prompt=none path.
+# OPTIONAL at import time: teams_auth.py imports it lazily and degrades to
+# "no token" (returns None) when it is missing.
+playwright>=1.40,<2
+
+# HTTP validity probe (GET https://graph.microsoft.com/v1.0/me). REQUIRED:
+# teams_auth.py imports it at module load.
+requests>=2.31,<3
+
+# Raw CDP websocket client. teams_auth.py does NOT import it (Playwright's
+# connect_over_cdp speaks CDP itself); kept for app tooling that talks to the
+# Chrome DevTools endpoint directly without Playwright.
+websockets>=12,<16
