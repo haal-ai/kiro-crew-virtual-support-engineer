@@ -1,0 +1,24 @@
+{
+  "schema": "bench-review-record/v1",
+  "patch_id": "3f1c0d8c2b6e4a7f9d0e1b2c3a4f5e6d7c8b9a01",
+  "base_sha": "<merge-base with bench/<vendor>/main>",
+  "head_sha": "<commit that was reviewed>",
+  "author": {"agent": "<agent that wrote the code>", "model": "<model>", "session_url": "https://<vendor>/sessions/<id>"},
+  "reviewer": {"agent": "<review agent>", "model": "<different model or dedicated reviewer>", "version": "<reviewer version>", "session_url": "https://<vendor>/sessions/<review id>"},
+  "review_prompt": {"id": "pre-push-review", "sha256": "<sha256 of the prompt file or text>", "text": "<full prompt, only if not in .github/review-prompts/>"},
+  "started_at": "2026-12-01T09:00:00+00:00",
+  "ended_at": "2026-12-01T09:06:30+00:00",
+  "output": "<full review output as produced by the reviewer>",
+  "files_reviewed": [
+    {"path": "src/app/server.py", "checked": "input validation of the new route, path handling, error responses, tests"}
+  ],
+  "findings": [
+    {"id": "R1", "severity": "high", "file": "src/app/server.py", "line": 42, "summary": "user path joined without normalisation",
+     "disposition": {"status": "fixed", "commit": "<sha of the fix commit in this PR>"}},
+    {"id": "R2", "severity": "low", "file": "src/app/server.py", "line": 60, "summary": "log message could be clearer",
+     "disposition": {"status": "rejected", "reason": "the message is shown only in debug mode and matches the existing log style"}}
+  ],
+  "self_check": [
+    {"command": "make check", "exit_code": 0}
+  ]
+}
